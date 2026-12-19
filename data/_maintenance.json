@@ -1,106 +1,106 @@
 {
-  "runAt": "2026-12-18T05:08:58Z",
+  "runAt": "2026-12-19T05:08:42Z",
   "probes": [
     {
       "url": "https://api.weather.gov/points/38.9556,-85.8900",
       "status": 200,
-      "ms": 326,
+      "ms": 345,
       "ok": true
     },
     {
       "url": "https://api.thatcomputerguy26.org/api/tips/submit",
       "status": 503,
-      "ms": 632,
+      "ms": 447,
       "ok": false
     },
     {
       "url": "https://that-seymour-page.netlify.app/data/weather.json",
       "status": 404,
-      "ms": 156,
+      "ms": 124,
       "ok": false
     },
     {
       "url": "https://that-seymour-page.netlify.app/data/news.json",
       "status": 404,
-      "ms": 137,
+      "ms": 160,
       "ok": false
     },
     {
       "url": "https://that-seymour-page.netlify.app/data/events.json",
       "status": 404,
-      "ms": 129,
+      "ms": 179,
       "ok": false
     },
     {
       "url": "https://that-seymour-page.netlify.app/api/whoami",
       "status": 404,
-      "ms": 140,
+      "ms": 125,
       "ok": false
     },
     {
       "url": "https://that-seymour-page.netlify.app/api/blog",
       "status": 404,
-      "ms": 148,
+      "ms": 98,
       "ok": false
     },
     {
       "url": "https://that-seymour-page.netlify.app/data/community.json",
       "status": 404,
-      "ms": 141,
+      "ms": 150,
       "ok": false
     },
     {
       "url": "https://that-seymour-page.netlify.app/data/businesses.json",
       "status": 404,
-      "ms": 129,
+      "ms": 135,
       "ok": false
     },
     {
       "url": "https://that-seymour-page.netlify.app/data/landmarks.json",
       "status": 404,
-      "ms": 103,
+      "ms": 128,
       "ok": false
     },
     {
       "url": "https://that-seymour-page.netlify.app/data/shopping-fast-food.json",
       "status": 404,
-      "ms": 141,
+      "ms": 106,
       "ok": false
     },
     {
       "url": "https://that-seymour-page.netlify.app/data/ibe-articles.json",
       "status": 404,
-      "ms": 120,
+      "ms": 137,
       "ok": false
     },
     {
       "url": "https://that-seymour-page.netlify.app/data/gary-reviews.json",
       "status": 404,
-      "ms": 129,
+      "ms": 109,
       "ok": false
     },
     {
       "url": "https://www.therepublic.com/feed/",
       "status": 403,
-      "ms": 147,
+      "ms": 122,
       "ok": false
     },
     {
       "url": "https://indianapublicmedia.org/news/feed",
       "status": 301,
-      "ms": 316,
+      "ms": 295,
       "ok": true
     },
     {
       "url": "https://wibc.com/feed/",
       "status": 200,
-      "ms": 262,
+      "ms": 243,
       "ok": true
     },
     {
       "url": "https://feeds.npr.org/1001/rss.xml",
       "status": 200,
-      "ms": 231,
+      "ms": 237,
       "ok": true
     },
     {
@@ -112,14 +112,20 @@
     {
       "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
       "status": 200,
-      "ms": 159,
+      "ms": 183,
       "ok": true
     },
     {
       "url": "https://www.aljazeera.com/xml/rss/all.xml",
       "status": 200,
-      "ms": 181,
+      "ms": 250,
       "ok": true
+    },
+    {
+      "url": "https://that-seymour-page.netlify.app/",
+      "status": 404,
+      "ms": null,
+      "ok": false
     }
   ],
   "events": {
@@ -127,11 +133,11 @@
     "updated": 0
   },
   "notes": [
-    "CRITICAL (day 12): Entire Netlify site still returning HTTP 404 for all paths (static and functions). Offline since ~2026-12-07. Human action required: check app.netlify.com deploy status and re-deploy/restore.",
-    "api.thatcomputerguy26.org/api/tips/submit returned 503 again (persistent).",
-    "feeds.feedburner.com/TopAPNews dead (404); recommend removing from news-refresh.mjs. therepublic.com/feed/ 403 (anti-bot). indianapublicmedia.org/news/feed 301 (treated healthy).",
-    "weather.gov probe used generic User-Agent ThatSeymourPage/1.0 (no contact address); returned 200.",
-    "No new events added. seymourin.org/calendar.aspx 404; patch.com calendar 200 but JS-rendered with no verifiable entries; visitindiana.com 301; scsc.k12.in.us timed out; shs.seymourschools.org 403; Facebook not fetched.",
-    "businesses.json has 0 entries with closed:true; map.html / businesses.html check not required."
+    "Live site root and every netlify.app endpoint return 404 (Netlify 'Not Found') - site appears not deployed/unpublished; needs human attention.",
+    "Tips API (api.thatcomputerguy26.org) returned 503, not 405.",
+    "Weather.gov probed with generic UA (ThatSeymourPage/1.0) because a privacy hook blocks email in User-Agent.",
+    "RSS: therepublic.com 403, indianapublicmedia.org 301 redirect (not followed), AP Top feedburner 404.",
+    "Event sources: seymourin.org/calendar.aspx 404, shs calendar 403 (Cloudflare challenge), scsc.k12.in.us and patch.com have no parseable event data without JS; nothing verifiable added.",
+    "No closed:true entries in data/businesses.json; no map/businesses flag check needed."
   ]
 }
